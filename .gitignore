@@ -1,0 +1,8 @@
+render/
+__pycache__/
+*.pyc
+voice.wav
+music.wav
+align.json
+subs.ass
+output.mp4
