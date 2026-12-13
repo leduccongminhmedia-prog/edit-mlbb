@@ -13,7 +13,7 @@ Dùng khi cần dựng video dọc về **Mobile Legends: Bang Bang** dạng "v�
 
 * một file nhạc nền (mặc định `assets/nhac_nen/nhac_nen.mp3`);
 
-* vài ảnh minh họa (ảnh hero, skin, patch notes, MPL/M-series, bài báo, bình luận).
+* nhiều ảnh minh họa, gần như mỗi câu một ảnh (ảnh hero, skin, bảng wiki, patch notes, MPL/M-series, đoạn bài báo, bình luận).
 
 ## Yêu cầu cố định của người dùng (luôn áp dụng)
 
@@ -21,7 +21,15 @@ Dùng khi cần dựng video dọc về **Mobile Legends: Bang Bang** dạng "v�
 
 * **Giọng đọc**: ElevenLabs, giọng **Nhật Phong** (lấy `voice_id` bằng công cụ liệt kê giọng, không đoán). ElevenLabs đọc đúng chữ viết tắt (MLBB, MPL, VNG, ONIC…), nên viết nguyên chữ viết tắt, **không** phiên âm. Người dùng có thể đính kèm file mp3 thẳng trong cuộc trò chuyện.
 
-* **Ít ảnh**: mỗi đoạn nội dung chỉ một ảnh khớp nhất với đoạn đó, **không đổi ảnh liên tục**. Đoạn không có ảnh thật sự khớp thì để gameplay chạy.
+* **Nhiều ảnh, ảnh sát lời** (người dùng nhắc 13/12/2026: "dùng nhiều ảnh lên, ảnh phải liên quan sát tới ý của lời"; video 79 giây mà 5–6 ảnh là quá ít):
+
+  * Mục tiêu **gần như mỗi câu một ảnh riêng**, ảnh khớp đúng ý của chính câu đang đọc (câu nói giá thì hiện bảng giá, câu nói tên cũ thì hiện đoạn chữ có tên cũ). Mốc tham khảo: video Dori 19 câu có 14 câu có ảnh.
+
+  * Mỗi ảnh đứng đúng một câu (`start` = `end` = số câu đó). Không kéo một ảnh qua nhiều câu.
+
+  * Chỉ để gameplay ở câu **thật sự** không tìm được ảnh khớp (câu hỏi tu từ, câu nói chung chung). Không lấy ảnh "na ná" cho đủ số.
+
+* **Không trùng ảnh**: mỗi ảnh chỉ xuất hiện **một lần**. Tính là trùng cả khi: hai bản cắt từ cùng một ảnh gốc, cùng splash art nằm trong hai poster khác nhau, ảnh màn hình chọn tướng và ảnh mô hình trong game cùng một cảnh. `kiem_tra.py` tự **dừng** khi thấy trùng (xem `scripts/anh_trung.py`); vẫn phải xem lại bằng mắt.
 
 * **Phụ đề phải khớp giọng đọc**: chữ trong `script.txt` phải đúng với lời giọng thật đọc. Sau khi có giọng, nghe/đối chiếu lại; câu nào giọng đọc khác kịch bản thì sửa `script.txt` theo giọng rồi mới căn câu.
 
@@ -77,11 +85,11 @@ Làm lần lượt, không hỏi lại những gì tự quyết được:
 
 4. **Viết lời thoại** (quy tắc ở bước 1 bên dưới) và **gửi người dùng duyệt**. Sau khi người dùng đồng ý mới tạo giọng ElevenLabs Nhật Phong, hoặc dùng file mp3 người dùng gửi. Không đoán tốc độ đọc, đo lại từ file thật.
 
-5. **Ảnh**: theo quy tắc ở bước 2 bên dưới (ít ảnh, mỗi đoạn một ảnh khớp nhất, không trùng, không watermark). Shell không tải được một trang (ví dụ Fandom) thì chụp màn hình phần cần dùng bằng trình duyệt rồi cắt cho gọn. Được phép vẽ thẻ thông tin (`scripts/ve_the_thong_tin.py`) chỉ khi không có ảnh thật; thẻ chỉ ghi đúng nội dung có trong nguồn.
+5. **Ảnh**: theo quy tắc ở bước 2 bên dưới (gần như mỗi câu một ảnh riêng sát ý, không trùng, không watermark). Làm bảng câu → ảnh trước khi tìm: ghi từng câu, ý chính của câu, rồi ảnh cần tìm. Được phép vẽ thẻ thông tin (`scripts/ve_the_thong_tin.py`) chỉ khi không có ảnh thật; thẻ chỉ ghi đúng nội dung có trong nguồn.
 
 6. **Nền**: dùng video người dùng gửi (thêm vào `assets/video_nen/`), không có thì `"video": "random"`.
 
-7. **Dựng, xem lại khung hình đối chiếu phụ đề, gửi video.** Cuối cùng báo đoạn nào có ảnh thật, đoạn nào chỉ có gameplay, nguồn của từng ý.
+7. **Dựng, xem `render/kiem_khung.jpg` (một khung mỗi câu), rồi gửi video** kèm danh sách từng câu dùng ảnh nào (hoặc gameplay) và số câu có ảnh trên tổng, ví dụ "14/19 câu có ảnh" (in sẵn trong `render/bang_anh.txt`).
    Việc đẩy lên GitHub do người dùng tự làm.
 
 ## Phong cách mặc định (PHẢI dùng nếu người dùng không nói khác)
@@ -111,17 +119,27 @@ Chỉ đổi sang phong cách khác khi người dùng yêu cầu rõ: `"style":
 
 2. **Ảnh minh họa**
 
-   * **Ít ảnh, mỗi đoạn một ảnh**: chọn đúng một ảnh khớp nhất cho mỗi đoạn nội dung (một phần hoặc một nhóm câu cùng ý), để ảnh đứng suốt đoạn đó bằng `start`/`end`. Không đổi ảnh từng câu.
+   * **Gần như mỗi câu một ảnh riêng, sát ý câu đó.** Lập bảng: câu số k → ý chính → ảnh. Mỗi shot đặt `"start": k, "end": k`. Câu nào không có ảnh khớp thật thì để gameplay, và ghi lý do trong bảng.
 
-   * **Không dùng trùng ảnh**: mỗi ảnh chỉ xuất hiện một lần; `kiem_tra.py` cảnh báo ảnh trùng theo nội dung (dHash), vẫn phải xem trực quan.
+   * **Không dùng trùng ảnh** (kể cả bản cắt, bản phóng to, cùng splash trong poster khác). `kiem_tra.py` gọi `scripts/anh_trung.py` và **dừng dựng** nếu có cặp trùng. Kiểm riêng một thư mục ảnh: `python3 scripts/anh_trung.py myproj/anh/`.
 
-   * Ảnh nên tìm: hình hero/skin (wiki, trang chính thức), ảnh patch notes, ảnh giải đấu (Liquipedia, trang giải), ảnh bài báo, ảnh bình luận cộng đồng. Xem từng ảnh rồi ghép vào đoạn có nội dung khớp nhất.
+   * **Không watermark**: cắt bằng `scripts/xu_ly_anh.py cat` hoặc khóa `crop` \[x0, y0, x1, y1\]; không cắt được thì bỏ ảnh.
 
-   * **Không watermark**: cắt bằng khóa `crop` \[x0, y0, x1, y1\] hoặc xóa vùng logo trước khi dùng.
+   * **Làm mờ tên người chơi thường** (tên trong trận, ID, khung chat): `python3 scripts/xu_ly_anh.py lam_mo vao.png ra.png x0 y0 x1 y1`. Tên tuyển thủ, đội tuyển, hero thì giữ.
 
-   * Đoạn không có ảnh thì để video gameplay chạy.
+   * **Cách lấy ảnh đã dùng được** (shell thường bị chặn tải ảnh từ Fandom, esports.gg..., nên chụp bằng trình duyệt):
 
-   * Ảnh của một dự án để trong thư mục dự án (ví dụ `myproj/anh/`). Ảnh dùng lại nhiều lần thì xếp vào `assets/anh/` (xem `assets/anh/README.md`).
+     * **Bảng wiki** (MLBB Fandom): bảng số thứ tự hero (#133, #134...), ô giá (BP / kim cương), bảng nội tại và từng chiêu (tên chiêu, mô tả, hồi chiêu). Chụp vùng bảng (`browser_take_screenshot` với `region` và `scale` 2–4). Thanh menu dính trên cùng hay che bảng: cuộn tới rồi chụp theo vùng. Cắt bỏ chữ đỏ "File:....png" của ảnh thiếu. Bảng dẹt (một dòng) thì `xu_ly_anh.py vien` cho dễ nhìn.
+
+     * **Đoạn bài báo tô vàng**: câu nói một sự kiện (tên cũ, máy chủ thử nghiệm, ngày ra mắt) thì chụp đúng đoạn văn trong bài báo có câu đó, tô vàng cụm chữ khớp lời đọc bằng `xu_ly_anh.py to_vang`.
+
+     * **Ảnh chính thức Moonton**: ảnh giới thiệu hero (Info Disclosure, poster mùa, ảnh ra mắt "Available 12/16") trên wiki mục Gallery hoặc trang tin chính thức. Mở `https://mobile-legends.fandom.com/wiki/Special:FilePath/<Tên file>` trong trình duyệt để ra ảnh gốc rồi chụp phần tử ảnh.
+
+     * **Ảnh trong game**: màn hình chọn tướng (vai trò, 4 ô chiêu), ảnh chiêu trong trận từ bài phân tích (cắt bỏ logo trang), mô hình hero, skin.
+
+     * Ảnh chỉ có chữ thì cắt sát và để chữ to; thẻ ảnh phóng tối đa 2.2 lần nên ảnh nhỏ quá sẽ mờ.
+
+   * Ảnh của một dự án để trong thư mục dự án (ví dụ `myproj/anh/`), đặt tên theo câu: `07_so_134.png`, `14_gia.png`. Ảnh dùng lại nhiều lần thì xếp vào `assets/anh/` (xem `assets/anh/README.md`).
 
 3. **project.json** (khung mẫu ở `templates/`)
 
@@ -143,7 +161,7 @@ Chỉ đổi sang phong cách khác khi người dùng yêu cầu rõ: `"style":
 
    * `chips`: `{"at": mốc, "text": "..."}`.
 
-   * `shots`: `{"img": "anh/x.png", "start": mốc, "end": mốc?, "crop": [...]?}`. Không có `end` thì ảnh hiện hết câu bắt đầu; muốn ảnh đứng cả đoạn thì đặt `end` là câu cuối của đoạn.
+   * `shots`: `{"img": "anh/x.png", "start": k, "end": k, "crop": [...]?}`, mỗi câu một shot. Không có `end` thì ảnh hiện hết câu bắt đầu. Kéo `end` sang câu sau chỉ khi câu sau nói tiếp đúng nội dung ảnh (`kiem_tra.py` sẽ cảnh báo).
 
    * **Mốc thời gian** có ba dạng:
 
@@ -161,7 +179,7 @@ Chỉ đổi sang phong cách khác khi người dùng yêu cầu rõ: `"style":
 
    * Chạy `python3 scripts/compose.py project.json test 0 3 8 14`. Lệnh này tạo `render/contact.jpg` gồm khung hình giữa các câu đã chọn (không có phụ đề).
 
-   * Kiểm tra: ảnh có đúng đoạn không, thẻ chương có đè lên ảnh không, chữ có bị lỗi font (ô vuông) không, ảnh có còn watermark không.
+   * Kiểm tra: ảnh có đúng câu không, thẻ chương có đè lên ảnh không, chữ có bị lỗi font (ô vuông) không, ảnh có còn watermark không.
 
 5. **Dựng**: `scripts/build.sh <thư mục dự án> giong.mp3 1.1 nhac.mp3`
 
@@ -173,9 +191,11 @@ Chỉ đổi sang phong cách khác khi người dùng yêu cầu rõ: `"style":
 
    * Video ra 30fps.
 
+   * Dựng xong, `build.sh` tự chạy `scripts/kiem_khung.py`: lấy một khung giữa mỗi câu, ghép thành `render/kiem_khung.jpg` (số câu ở góc, số vàng là câu có ảnh) và in bảng câu → ảnh vào `render/bang_anh.txt`. **Mở `kiem_khung.jpg` xem từng ô trước khi gửi**: ảnh đúng câu, không watermark, không ảnh nào lặp, chữ không lỗi.
+
 6. **Bàn giao**
 
-   * Gửi video kèm vài dòng: thời lượng; ảnh nào nằm ở đoạn nào; video gameplay có bị lặp không (khi lặp, lúc dựng sẽ in dòng `footage ran out`).
+   * Gửi video kèm: thời lượng; **danh sách từng câu dùng ảnh nào (hoặc gameplay) và số câu có ảnh trên tổng** (lấy từ `render/bang_anh.txt`, viết lại dễ đọc); câu nào để gameplay thì nói vì sao; video gameplay có bị lặp không (khi lặp, lúc dựng sẽ in dòng `footage ran out`).
 
    * Ghi chú rằng thời điểm đổi ảnh được căn theo khoảng lặng, có thể lệch khoảng nửa giây.
 
@@ -207,4 +227,4 @@ Chỉ đổi sang phong cách khác khi người dùng yêu cầu rõ: `"style":
 
 ## Yêu cầu
 
-Python 3 với numpy, opencv-python, Pillow; ffmpeg có libass; font Anton (kèm sẵn ở `assets/fonts/Anton-Regular.ttf` qua `fontpath.py`, đổi bằng khóa `font`).
+Python 3 với numpy, opencv-python-headless (cần bản có SIFT, ≥ 4.4), Pillow; ffmpeg có libass; font Anton (kèm sẵn ở `assets/fonts/Anton-Regular.ttf` qua `fontpath.py`, đổi bằng khóa `font`).

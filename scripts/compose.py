@@ -407,7 +407,8 @@ def compose(t, fr):
 
 def write_timeline():
     ev = [[s['a'], 'shot'] for s in SHOTS] + [[c['a'], 'chip'] for c in CHIPS if c.get('text')]
-    json.dump({'B': B, 'DUR': DUR, 'events': sorted(ev)}, open(f'{OUT}/timeline.json', 'w'))
+    shots = [{'img': s['img'], 'a': s['a'], 'e': s['e']} for s in SHOTS]          # kiem_khung.py doc de bao cau nao dung anh nao
+    json.dump({'B': B, 'DUR': DUR, 'events': sorted(ev), 'shots': shots}, open(f'{OUT}/timeline.json', 'w'), ensure_ascii=False)
 
 if __name__ == '__main__':
     write_timeline()

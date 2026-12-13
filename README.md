@@ -5,7 +5,7 @@ Dựng video Shorts dọc 1080×1920 kể chuyện/phân tích về **Mobile Leg
 Tách ra từ [edit-video-nhanh](https://github.com/leduccongminhmedia-prog/edit-video-nhanh) (bản 08e8dc0, đã gồm các bản sửa ngày 13/12/2026), bỏ toàn bộ ảnh và video nền CFL / Free Fire / CF Trung Quốc, thay bằng 2 video nền MLBB.
 
 ```bash
-pip install -r requirements.txt            # numpy, opencv-python, Pillow; cần ffmpeg có libass
+pip install -r requirements.txt            # numpy, opencv-python-headless, Pillow; cần ffmpeg có libass
 cp -r templates myproj                      # sửa myproj/script.txt và myproj/project.json, ảnh để trong myproj/anh/
 bash scripts/build.sh myproj giong.mp3 1.1  # nhạc nền mặc định: assets/nhac_nen/nhac_nen.mp3
 python3 scripts/compose.py myproj/project.json test 0 3 6   # xem thử (sau khi đã căn câu)
@@ -21,10 +21,15 @@ python3 scripts/compose.py myproj/project.json test 0 3 6   # xem thử (sau khi
 | scripts/kiem_tra.py | kiểm tra ffmpeg, thư viện, font, ảnh, video nền trước khi dựng (`python3 scripts/kiem_tra.py myproj`) |
 | scripts/chon_video_nen.py | chọn ngẫu nhiên video nền trong `assets/video_nen/` khi `"video": "random"` |
 | scripts/ve_the_thong_tin.py | vẽ thẻ thông tin khi không có ảnh thật |
+| scripts/anh_trung.py | tìm ảnh trùng (cùng file, bản cắt, cùng hình gốc); `kiem_tra.py` dừng dựng nếu trùng |
+| scripts/xu_ly_anh.py | cắt watermark, làm mờ tên người chơi, tô vàng chữ cần nhấn, đặt ảnh dẹt lên nền 16:9 |
+| scripts/kiem_khung.py | sau khi dựng: một khung mỗi câu (`render/kiem_khung.jpg`) và bảng câu → ảnh, số câu có ảnh |
 
 ## Quy ước của kênh
 - Lời thoại gửi duyệt trước, có đồng ý mới tạo giọng. Giọng ElevenLabs **Nhật Phong**; chữ viết tắt (MLBB, MPL...) viết nguyên, không phiên âm.
-- Ít ảnh: mỗi đoạn một ảnh khớp nhất, không đổi ảnh liên tục; ảnh không watermark, không trùng.
+- Nhiều ảnh: gần như mỗi câu một ảnh riêng, sát đúng ý câu đó; câu nào không có ảnh khớp mới để gameplay.
+- Không trùng ảnh (kể cả bản cắt từ cùng ảnh gốc), không watermark, làm mờ tên người chơi thường.
+- Bàn giao kèm danh sách câu → ảnh và số câu có ảnh trên tổng.
 - Phụ đề khớp đúng lời giọng đọc; số ngăn nghìn bằng dấu chấm (7.600).
 - Video so sánh chỉ so sánh hai game (người chơi, lối chơi).
 

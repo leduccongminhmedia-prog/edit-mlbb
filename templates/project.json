@@ -43,34 +43,30 @@
  ],
  "shots": [
   {
-   "img": "assets/anh_mo_dau.png",
-   "start": 0
+   "img": "anh/00_anh_cau_0.png",
+   "start": 0,
+   "end": 0
   },
   {
-   "img": "assets/anh_a.png",
-   "start": 2
+   "img": "anh/01_anh_cau_1.png",
+   "start": 1,
+   "end": 1
   },
   {
-   "img": "assets/anh_b.png",
-   "start": 4,
-   "end": [
-    4,
-    "từ khóa"
-   ]
-  },
-  {
-   "img": "assets/anh_c.png",
-   "start": [
-    4,
-    "từ khóa"
-   ],
-   "end": 4,
+   "img": "anh/02_anh_cau_2.png",
+   "start": 2,
+   "end": 2,
    "crop": [
     0,
     0,
     1200,
     740
    ]
+  },
+  {
+   "img": "anh/04_anh_cau_4.png",
+   "start": 4,
+   "end": 4
   }
  ],
  "glitch": true,

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Kiểm tra trước khi dựng: công cụ, thư viện, font, video nền, và (nếu truyền thư mục dự án) file của dự án.
 usage: python3 kiem_tra.py [thu_muc_du_an]      thoát mã 1 nếu có lỗi nặng"""
-import hashlib, os, sys, json, shutil, subprocess, importlib
+import os, sys, json, shutil, subprocess, importlib
 HERE = os.path.dirname(os.path.abspath(__file__)); ERR = []; WARN = []
 def ok(m): print('  OK  ', m)
 def bad(m): print('  LOI ', m); ERR.append(m)
@@ -47,39 +47,22 @@ if len(sys.argv) > 1:
             else:
                 ok(f"{len(shots)} anh trong shots deu co")
                 from PIL import Image
-                seen_path = {}; seen_hash = {}
                 for idx, s in enumerate(shots):
-                    ap = os.path.abspath(p(s['img']))
-                    if ap in seen_path: warn(f"trung duong dan anh giua shot {seen_path[ap]} va {idx}: {s['img']}")
-                    else: seen_path[ap] = idx
                     try:
-                        with Image.open(ap) as im: iw_, ih_ = im.size; im.verify()
+                        with Image.open(p(s['img'])) as im: iw_, ih_ = im.size; im.verify()
                         if s.get('crop'):
                             x0_, y0_, x1_, y1_ = [int(v) for v in s['crop']]
                             if x0_ < 0 or y0_ < 0 or x1_ > iw_ or y1_ > ih_ or x1_ <= x0_ or y1_ <= y0_:
                                 warn(f"crop {s['crop']} cua shot {idx} vuot anh {s['img']} ({iw_}x{ih_}) -> se tu cat lai cho vua")
-                        h = hashlib.md5(open(ap, 'rb').read()).hexdigest()
-                        if h in seen_hash and seen_hash[h][1] != ap:
-                            warn(f"trung noi dung anh (giong MD5) giua shot {seen_hash[h][0]} va {idx}: {s['img']}")
-                        elif h not in seen_hash:
-                            seen_hash[h] = (idx, ap)
                     except Exception as e:
                         bad(f"anh loi khong doc duoc ({s['img']}): {e}")
-                # trung theo noi dung nhin thay (dHash): bat ca anh giong het nhung khac byte (luu lai, nen lai, khac nguon)
-                def dhash(ap):
-                    with Image.open(ap) as im:
-                        g = im.convert('L').resize((17, 16), Image.BILINEAR)
-                    px = g.tobytes(); return [px[r * 17 + c] < px[r * 17 + c + 1] for r in range(16) for c in range(16)]
-                hs = []
-                for idx, s in enumerate(shots):
-                    try: hs.append((idx, s['img'], dhash(p(s['img']))))
-                    except Exception: pass
-                for i_ in range(len(hs)):
-                    for j_ in range(i_ + 1, len(hs)):
-                        if hs[i_][1] == hs[j_][1]: continue
-                        d_ = sum(a != b for a, b in zip(hs[i_][2], hs[j_][2]))
-                        if d_ <= 20: warn(f"anh gan nhu giong het (dHash {d_}/256) giua shot {hs[i_][0]} va {hs[j_][0]}: {hs[i_][1]} ~ {hs[j_][1]}")
-                        elif d_ <= 40: warn(f"anh rat giong nhau, co the trung goc chup (dHash {d_}/256) giua shot {hs[i_][0]} va {hs[j_][0]}: {hs[i_][1]} ~ {hs[j_][1]}")
+                # Quy tac kenh: KHONG trung anh. Trung file, trung noi dung, ban cat/phong to, hay chung mot hinh goc
+                # (cung splash nam trong 2 poster) deu la LOI va dung dung (xem scripts/anh_trung.py).
+                from anh_trung import tim_trung
+                loi_, canh_ = tim_trung([(f"shot {i_} (cau {s_['start']})", p(s_['img']), s_.get('crop')) for i_, s_ in enumerate(shots)])
+                for m_ in loi_: bad('TRUNG ANH: ' + m_ + ' -> moi anh chi dung mot lan, thay anh khac hoac de gameplay')
+                for m_ in canh_: warn(m_)
+                if not loi_: ok('khong co anh trung (file, noi dung, ban cat, hinh goc)')
             if P.get('fit') not in (None, 'contain', 'cover'): warn('"fit" chi nhan contain hoac cover')
             sp = os.path.join(D, 'script.txt')
             if not os.path.isfile(sp): bad('thieu script.txt')
@@ -91,6 +74,17 @@ if len(sys.argv) > 1:
                     return int(x) if isinstance(x, (int, float)) else (int(x[0]) if isinstance(x, list) and x else -1)
                 hi = max([mx(s.get('start', -1)) for s in shots] + [mx(s.get('end', -1)) for s in shots] + [mx(c.get('at', -1)) for c in P.get('chips', [])] + [-1])
                 (warn if hi >= n else ok)(f'cau so {hi} vuot so cau ({n}) trong script.txt' if hi >= n else f'script co {n} cau, moc cao nhat la cau {hi}')
+                # Quy tac kenh: nhieu anh, gan nhu moi cau mot anh rieng sat y cau do; cau nao khong co anh khop moi de gameplay.
+                def cau(x): return int(x[0]) if isinstance(x, list) and x else (int(x) if isinstance(x, (int, float)) else None)
+                co_anh = set()
+                for i_, s_ in enumerate(shots):
+                    a_ = cau(s_.get('start')); e_ = cau(s_.get('end', s_.get('start')))
+                    if a_ is None: continue
+                    e_ = a_ if e_ is None else e_
+                    if e_ > a_: warn(f"shot {i_} ({s_['img']}) keo dai tu cau {a_} den cau {e_}: anh nen sat y MOT cau, cau khac dung anh khac")
+                    co_anh.update(range(a_, e_ + 1))
+                k_ = len([c for c in co_anh if c < n])
+                (ok if k_ >= 0.6 * n else warn)(f'{k_}/{n} cau co anh' + ('' if k_ >= 0.6 * n else ' (it qua: muc tieu gan nhu moi cau mot anh rieng sat y, chi de gameplay o cau that su khong co anh khop)'))
 print()
 print('KET QUA:', 'CO LOI, sua roi chay lai' if ERR else ('OK' + (f' ({len(WARN)} canh bao)' if WARN else '')))
 sys.exit(1 if ERR else 0)

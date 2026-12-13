@@ -4,8 +4,11 @@
 set -euo pipefail
 [ $# -ge 2 ] || { echo "usage: $0 <project_dir> <raw_voice.mp3> [speed=1.1] [music.mp3]" >&2; exit 2; }
 [ -d "$1" ] || { echo "build.sh: khong thay thu muc du an: $1" >&2; exit 2; }
-D=$(cd "$1" && pwd); RAW=$(cd "$(dirname "$2")" && pwd)/$(basename "$2"); SPEED=${3:-1.1}; MUS=${4:-}
-[ -f "$RAW" ] || { echo "build.sh: khong thay file giong doc: $2" >&2; exit 2; }
+D=$(cd "$1" && pwd); SPEED=${3:-1.1}; MUS=${4:-}
+# giong doc: duong dan tuyet doi, tinh tu thu muc dang dung, hoac tinh tu thu muc du an (vd: build.sh myproj voice.mp3)
+if [ -f "$2" ]; then RAW=$(cd "$(dirname "$2")" && pwd)/$(basename "$2")
+elif [ -f "$D/$2" ]; then RAW="$D/$2"
+else echo "build.sh: khong thay file giong doc: $2 (da tim o thu muc hien tai va trong $D)" >&2; exit 2; fi
 [ -f "$D/project.json" ] && [ -f "$D/script.txt" ] || { echo "build.sh: thu muc du an thieu project.json hoac script.txt" >&2; exit 2; }
 awk -v s="$SPEED" 'BEGIN{exit !(s>=0.5 && s<=2.0)}' || { echo "build.sh: speed phai trong khoang 0.5-2.0 (atempo)" >&2; exit 2; }
 HERE=$(cd "$(dirname "$0")" && pwd)
@@ -35,3 +38,4 @@ tick "can xong, uoc tinh thoi gian dung:"; $PY "$HERE/compose.py" project.json e
 $PY "$HERE/mix.py" project.json
 $PY "$HERE/compose.py" project.json
 tick "XONG"
+$PY "$HERE/kiem_khung.py" "$D" || echo "build.sh: kiem_khung.py loi (video van dung xong)" >&2
