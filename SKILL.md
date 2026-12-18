@@ -171,7 +171,7 @@ Chỉ đổi sang phong cách khác khi người dùng yêu cầu rõ: `"style":
 
      * `{"t": giây}`: số giây cụ thể.
 
-   * **Thẻ ảnh hiện ngắn, nhường chỗ cho gameplay**: `templates/project.json` đặt `"shot_max": 3.0` — mỗi thẻ ảnh hiện tối đa 3 giây (đủ đọc khung DỊCH) rồi trả lại khung gameplay đang chạy cho hết câu. Muốn riêng một ảnh hiện lâu/ngắn hơn thì thêm `"max": <giây>` vào shot đó. Nền mờ phía sau giữ mặc định giống edit-video-nhanh (không cần `bg_small`/`bg_blur`; hai khóa này vẫn dùng được nếu muốn nền rõ hơn).
+   * **Thẻ ảnh hiện ngắn, nhường chỗ cho gameplay**: `templates/project.json` đặt `"shot_max": 5.0` — mỗi thẻ ảnh hiện tối đa 5 giây (đủ đọc hết khung DỊCH) rồi trả lại khung gameplay đang chạy cho hết câu. Muốn riêng một ảnh hiện lâu/ngắn hơn thì thêm `"max": <giây>` vào shot đó. Nền mờ phía sau giữ mặc định giống edit-video-nhanh (không cần `bg_small`/`bg_blur`; hai khóa này vẫn dùng được nếu muốn nền rõ hơn).
    * **Sub tiếng Việt cho ảnh chụp bài báo tiếng Anh**: `python3 scripts/xu_ly_anh.py dich anh/05_x.png anh_vi/05_x.png "lời dịch tiếng Việt"` tạo bản có khung DỊCH bên dưới. Trong project.json dùng `"img": "anh_vi/05_x.png", "goc": "anh/05_x.png"` để `kiem_tra` so ảnh trùng trên ảnh gốc.
 
    * Các khóa phụ: `accent` (màu nhấn), `music_gain` (mặc định 0.2), `tail` (giây thêm sau câu cuối), `panel_cy`, `card_box`, `title_y`, `chip_y` (vị trí).
