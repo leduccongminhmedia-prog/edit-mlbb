@@ -59,7 +59,7 @@ if len(sys.argv) > 1:
                 # Quy tac kenh: KHONG trung anh. Trung file, trung noi dung, ban cat/phong to, hay chung mot hinh goc
                 # (cung splash nam trong 2 poster) deu la LOI va dung dung (xem scripts/anh_trung.py).
                 from anh_trung import tim_trung
-                loi_, canh_ = tim_trung([(f"shot {i_} (cau {s_['start']})", p(s_['img']), s_.get('crop')) for i_, s_ in enumerate(shots)])
+                loi_, canh_ = tim_trung([(f"shot {i_} (cau {s_['start']})", p(s_.get('goc', s_['img'])), None if 'goc' in s_ else s_.get('crop')) for i_, s_ in enumerate(shots)])   # 'goc': anh goc truoc khi them khung DICH (khung dich giong nhau o moi anh)
                 for m_ in loi_: bad('TRUNG ANH: ' + m_ + ' -> moi anh chi dung mot lan, thay anh khac hoac de gameplay')
                 for m_ in canh_: warn(m_)
                 if not loi_: ok('khong co anh trung (file, noi dung, ban cat, hinh goc)')

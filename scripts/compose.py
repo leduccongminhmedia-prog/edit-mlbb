@@ -70,6 +70,8 @@ for idx, s in enumerate(P.get('shots', [])):
     if 'end' in s: e = tspec(s['end'], end=True)
     elif isinstance(st, dict): e = min(a + 3.0, DUR)          # {"t": sec} without "end": show 3 s
     else: e = B[min(max(int(st[0] if isinstance(st, (list, tuple)) else st), 0), N - 1) + 1]   # st may be 3, 3.0 or [3, "kw"]
+    mx_ = s.get('max', P.get('shot_max'))                     # gioi han giay anh hien, het thoi gian thi tra lai khung gameplay
+    if mx_: e = min(e, a + float(mx_))
     if e <= a: print(f"WARN shot so {idx} ({s['img']}): end ({e:.2f}s) khong sau start ({a:.2f}s) -> anh se khong hien", file=sys.stderr)
     SHOTS.append(dict(s, a=a, e=e))
 bad = [s['img'] for s in SHOTS if not os.path.isfile(path(s['img']))]
