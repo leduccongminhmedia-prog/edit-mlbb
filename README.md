@@ -36,5 +36,8 @@ python3 scripts/compose.py myproj/project.json test 0 3 6   # xem thử (sau khi
 ## Giao diện mặc định
 Vàng đen + glitch chuyển cảnh + 2.5D. Muốn kiểu khác: `"style": "esport"` (xem `templates/project_esport.json`), tắt hiệu ứng bằng `"glitch": false`, `"d3": false`.
 
+## Nền sau ảnh
+Mặc định nền phía sau ảnh minh họa là gameplay ít mờ (`bg_small` 340, `bg_blur` 0.35, `bg_dim` 0.62) và vẫn chạy khi ảnh hiện (`pause_footage_on_shots: false`), để người xem luôn thấy đây là MLBB.
+
 ## Video nền
-`assets/video_nen/nen_01_mlbb_new.mp4` (~64 giây) và `nen_02_mlbb_vov.mp4` (~70 giây): quay màn hình MLBB trên giả lập 1280×720, đã cắt viền đen và thanh phím số dưới đáy, thu về 1272×608 (vừa khung 1080×608 khi phủ kín), 30fps, bỏ tiếng, crf 32 (~9-10 MB mỗi file). Thêm video mới theo cùng cách để `"video": "random"` chọn được.
+`assets/video_nen/nen_01_mlbb_new.mp4` (~64 giây) và `nen_02_mlbb_vov.mp4` (~70 giây): quay màn hình MLBB trên giả lập 1280×720, đã cắt viền đen và thanh phím số dưới đáy, thu về 1272×608 (vừa khung 1080×608 khi phủ kín), 30fps, bỏ tiếng, crf 32 (~9-10 MB mỗi file). `nen_03_mlbb_fanny.mp4` (~66 giây): bản 720p đã cắt viền đen trên dưới, bỏ các đoạn menu cài đặt, bàn phím chat và bảng điểm, thu về 1186×608, 30fps, bỏ tiếng, crf 32 (~8 MB). Thêm video mới theo cùng cách để `"video": "random"` chọn được.

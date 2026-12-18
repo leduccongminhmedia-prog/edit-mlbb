@@ -171,6 +171,8 @@ Chỉ đổi sang phong cách khác khi người dùng yêu cầu rõ: `"style":
 
      * `{"t": giây}`: số giây cụ thể.
 
+   * **Nền phía sau ảnh phải nhìn ra là MLBB**: `templates/project.json` đặt sẵn `"bg_small": 340, "bg_blur": 0.35, "bg_dim": 0.62` (nền gameplay ít mờ, nhìn rõ tướng và giao diện trận) và `"pause_footage_on_shots": false` (nền vẫn chạy khi ảnh che khung gameplay). Giá trị cũ (`bg_small` 90, `bg_blur` 6) làm nền mờ thành mảng màu, người xem không thấy gameplay.
+
    * Các khóa phụ: `accent` (màu nhấn), `music_gain` (mặc định 0.2), `tail` (giây thêm sau câu cuối), `panel_cy`, `card_box`, `title_y`, `chip_y` (vị trí).
 
 4. **Xem thử**
@@ -207,7 +209,9 @@ Chỉ đổi sang phong cách khác khi người dùng yêu cầu rõ: `"style":
 
   * `nen_01_mlbb_new.mp4` (khoảng 64 giây);
 
-  * `nen_02_mlbb_vov.mp4` (khoảng 70 giây).
+  * `nen_02_mlbb_vov.mp4` (khoảng 70 giây);
+
+  * `nen_03_mlbb_fanny.mp4` (khoảng 66 giây, 1186×608, đã cắt viền đen và bỏ các đoạn menu cài đặt, bàn phím chat, bảng điểm).
 
   Mặc định chọn ngẫu nhiên bằng `"video": "random"`; khi người dùng gửi video mới thì dùng video đó và thêm vào thư mục này.
 

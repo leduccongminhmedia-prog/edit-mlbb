@@ -347,8 +347,8 @@ def ev_age(t):
 def compose(t, fr):
     # blurred, darkened background from the footage itself
     cw = int(PH * 9 / 16); x0 = (PW - cw) // 2
-    bg = cv2.resize(fr[:, x0:x0 + cw], (90, 160), interpolation=cv2.INTER_AREA)
-    bg = cv2.GaussianBlur(bg, (0, 0), 6)
+    bw = int(P.get('bg_small', 90)); bg = cv2.resize(fr[:, x0:x0 + cw], (bw, bw * 16 // 9), interpolation=cv2.INTER_AREA)
+    bg = cv2.GaussianBlur(bg, (0, 0), P.get('bg_blur', 6) * bw / 90)
     if D25:
         sx = int(30 * math.sin(t * 0.8))
         c = cv2.resize(bg, (W + 80, H), interpolation=cv2.INTER_LINEAR)[:, 40 + sx:40 + sx + W].copy()

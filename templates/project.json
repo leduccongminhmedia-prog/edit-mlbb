@@ -70,5 +70,9 @@
   }
  ],
  "glitch": true,
- "d3": true
+ "d3": true,
+ "bg_small": 340,
+ "bg_blur": 0.35,
+ "bg_dim": 0.62,
+ "pause_footage_on_shots": false
 }
